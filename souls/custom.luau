@@ -5,7 +5,7 @@
 
 local custom = {}
 
-local SOUL_CUSTOM = schema.record_type("soul-custom")
+local SOUL_CUSTOM = schema.record_type("soul_custom")
 custom.SOUL_CUSTOM = SOUL_CUSTOM
 
 return custom

@@ -43,7 +43,7 @@ export type SunMeteors = {
     ) -> Object?,
 }
 
-local SUN_METEOR = schema.record_type("sun-meteor")
+local SUN_METEOR = schema.record_type("sun_meteor")
 
 -- A meteor's variant (a record of the original's table).
 function sun_meteor.variant(v: SunMeteor): SunMeteor

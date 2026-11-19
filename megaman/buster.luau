@@ -28,7 +28,7 @@ export type State = {
 
 local buster = {}
 
-local MEGAMAN_BUSTER_THROW = schema.record_type("megaman-buster-throw")
+local MEGAMAN_BUSTER_THROW = schema.record_type("megaman_buster_throw")
 
 -- A setup's throw: what flies instead of the shot (its sound, then it).
 function buster.throw(run: (me: Object) -> ()): MegaManBusterThrow

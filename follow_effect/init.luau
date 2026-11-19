@@ -7,7 +7,7 @@
 -- visibility after the routine each tick; EXE5's and EXE4's don't (`copies_visibility`, the user's game's). While its
 -- HP's bit 0 is set (a routine holding it while dimmed), its sprite stands still.
 --
--- Its users: DeltaRay's bursts (EXE6's, EXE5's and EXE4's look 4, @exelib/deltaray/navi), ElecMan's glow in his
+-- Its users: DeltaRay's bursts (EXE6's, EXE5's and EXE4's look 4, @exelib/delta_ray_edge/navi), ElecMan's glow in his
 -- DElecSwd (EXE6's look 7, navis/elecman/chip) and MetalMan's fist (EXE4's look 5, chips/metalman/navi). The
 -- original's other looks are spawned only by the story's navis (EXE6's looks 5 and 6, EXE5's and EXE4's looks 0 to 3
 -- and their story navis' look 4), by an object no netbattle has (EXE6's look 8, attack object #0x67), or by nothing

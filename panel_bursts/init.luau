@@ -4,9 +4,9 @@
 -- (`panel_bursts.make_kind`):
 -- one-shot effects going off one panel at a time, every `interval` ticks,
 -- over a set of panels in a random order: the blasts a time bomb's
--- explosion (chips/timebom/countdown), a BlkBomb's (chips/blkbomb/bomb),
--- an ElemTrap's counterattack (chips/elemtrap/strike) and MstrCros's
--- finale (chips/mstrcros/navi) scatter over the field. Only drawn, but its
+-- explosion (chips/time_bomb_plus/countdown), a BlkBomb's (chips/black_bomb/bomb),
+-- an ElemTrap's counterattack (chips/element_trap/strike) and MstrCros's
+-- finale (chips/master_cross/navi) scatter over the field. Only drawn, but its
 -- shuffle draws the simulation RNG.
 --
 -- Its spawner (`sub_80E2FE8`, which seven routines call) is exported:

@@ -17,7 +17,7 @@ export type State = {
     variant: BulletVariant,
 }
 
-local BULLET_VARIANT = schema.record_type("bullet-variant")
+local BULLET_VARIANT = schema.record_type("bullet_variant")
 
 -- A bullet variant.
 function bullet.variant(v: BulletVariant): BulletVariant

@@ -19,7 +19,7 @@ export type State = { variant: SeedVariant }
 local FLIGHT_TICKS = 0x28
 local SPEED, RISE, GRAVITY = 0x2E666, 0x20666, -0x2800
 
-local SEED_VARIANT = schema.record_type("seed-variant")
+local SEED_VARIANT = schema.record_type("seed_variant")
 
 -- A seed variant.
 function seed.variant(v: SeedVariant): SeedVariant

@@ -24,7 +24,7 @@ export type State = {
     shrink: number,
 }
 
-local MARKER_LOOK = schema.record_type("marker-look")
+local MARKER_LOOK = schema.record_type("marker_look")
 
 -- A meteor's: 45 ticks, lit 5 of every 10.
 marker.meteor = new.record(MARKER_LOOK, { lifetime = 45, period = 10, lit = 5, shrink = 0 } :: MarkerLook)

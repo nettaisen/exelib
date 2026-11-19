@@ -22,7 +22,7 @@ export type State = {
     row: MeteorRow,
 }
 
-local METEOR_ROW = schema.record_type("meteor-row")
+local METEOR_ROW = schema.record_type("meteor_row")
 
 -- A meteor's row.
 function falling_meteor.row(r: MeteorRow): MeteorRow

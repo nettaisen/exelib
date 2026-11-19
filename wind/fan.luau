@@ -26,7 +26,7 @@ local HIT_MOD: HitModifier = {}
 -- own panels.
 local OWN_PANELS: PanelCondition = { own_area = true }
 
-local FAN_VARIANT = schema.record_type("fan-variant")
+local FAN_VARIANT = schema.record_type("fan_variant")
 fan.FAN_VARIANT = FAN_VARIANT
 
 -- A fan's variant.

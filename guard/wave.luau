@@ -29,7 +29,7 @@ type State = {
     variant: GuardWaveVariant,
 }
 
-local SHOCK_WAVE_VARIANT = schema.record_type("shock-wave-variant")
+local SHOCK_WAVE_VARIANT = schema.record_type("shock_wave_variant")
 
 function wave.variant(v: GuardWaveVariant): GuardWaveVariant
     return new.record(SHOCK_WAVE_VARIANT, v)

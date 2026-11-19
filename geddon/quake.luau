@@ -24,7 +24,7 @@ local quake = {}
 -- did (the made quake's `puff` or `bubbles`).
 export type Change = GeddonChange
 
-local GEDDON_CHANGE = schema.record_type("geddon-change")
+local GEDDON_CHANGE = schema.record_type("geddon_change")
 quake.GEDDON_CHANGE = GEDDON_CHANGE
 
 function quake.change(c: Change): Change

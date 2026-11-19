@@ -24,7 +24,7 @@ export type State = {
     palette_add: number,
 }
 
-local ATTACHMENT_LOOK = schema.record_type("attachment-look")
+local ATTACHMENT_LOOK = schema.record_type("attachment_look")
 attachment.ATTACHMENT_LOOK = ATTACHMENT_LOOK
 
 -- An attachment's look (see AttachmentLook in types.d.luau).

@@ -95,7 +95,7 @@ local RISE_STEPS = 10
 -- actions).
 local APPEAR, DESTROYED, STANDING = 0, 2, 8
 
-local ROCK_VARIANT = schema.record_type("rock-variant")
+local ROCK_VARIANT = schema.record_type("rock_variant")
 rock.ROCK_VARIANT = ROCK_VARIANT
 
 -- A rock's variant (a row of the game's table).

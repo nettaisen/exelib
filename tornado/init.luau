@@ -33,7 +33,7 @@ export type State = {
 -- parameter) and its ticks (the third and fourth).
 export type Spec = TornadoSpec
 
-local TORNADO_VARIANT = schema.record_type("tornado-variant")
+local TORNADO_VARIANT = schema.record_type("tornado_variant")
 
 -- A tornado variant.
 function tornado.variant(v: Variant): Variant

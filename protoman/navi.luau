@@ -36,7 +36,7 @@ export type State = {
 
 local protoman = {}
 
-local PROTOMAN_LOOK = schema.record_type("protoman-look")
+local PROTOMAN_LOOK = schema.record_type("protoman_look")
 
 -- A game's ProtoMan's look.
 function protoman.look(look: ProtoManLook): ProtoManLook

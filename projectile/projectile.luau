@@ -45,7 +45,7 @@ export type Look = {
 
 local BURST_HIT_MOD: HitModifier = { flinch = true, flash = true }
 
-local PROJECTILE_VARIANT = schema.record_type("projectile-variant")
+local PROJECTILE_VARIANT = schema.record_type("projectile_variant")
 projectile.PROJECTILE_VARIANT = PROJECTILE_VARIANT
 
 -- A projectile variant.

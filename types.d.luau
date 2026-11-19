@@ -75,7 +75,7 @@ export type Projectiles = {
     fire: (navi: Object, s: ProjectileShot) -> number,
 }
 
--- A game's shooting chips (@exelib/cannon, @exelib/airshot): the shot's sound, how the navi holds what it fires and
+-- A game's shooting chips (@exelib/cannon, @exelib/air_shot): the shot's sound, how the navi holds what it fires and
 -- its projectiles.
 export type ShooterLook = {
     sound: Sound,
@@ -138,7 +138,7 @@ export type Trajectory = {
     ) -> (number, number),
 }
 
--- A game's wide wave (@exelib/widesht/wave): its kind's key, its sprite and sound, its afterimages' sprite (a
+-- A game's wide wave (@exelib/wide_shot/wave): its kind's key, its sprite and sound, its afterimages' sprite (a
 -- variant's own overrides both; a game with no trailing variant, EXE4, states none), and what it hits.
 export type WideWaveLook = {
     id: string,
@@ -148,7 +148,7 @@ export type WideWaveLook = {
     target: CollisionType,
 }
 
--- A game's wide shots (@exelib/widesht/action): its wide shooter (a spec's own overrides it), its attachment kind and
+-- A game's wide shots (@exelib/wide_shot/action): its wide shooter (a spec's own overrides it), its attachment kind and
 -- its wave's kind.
 export type WideShotLook = { shooter: AttachmentLook, attachment: Kind, wave: Kind }
 
@@ -222,7 +222,7 @@ export type MeteorMarkerLook = {
     shrink: number,
 }
 
--- A game's boomerang (@exelib/boomer/boomerang): its kind's key, its sprite and sound, what it is (where a variant
+-- A game's boomerang (@exelib/boomerang/boomerang): its kind's key, its sprite and sound, what it is (where a variant
 -- doesn't say) and hits, and its spark (where a variant doesn't say).
 export type BoomerangLook = {
     id: string,
@@ -315,7 +315,7 @@ export type MegaManBusterLook = MegaManShotLook & {
 -- A buster setup's throw (@exelib/megaman/buster's `throw`): what flies instead of the shot (its sound, then it).
 export type MegaManBusterThrow = { run: (me: Object) -> () }
 
--- What a spreader fires (@exelib/spreadr/action): its gun (EXE6's attachment rows 0x15 and 0x2F, by `dword_80ECC54`),
+-- What a spreader fires (@exelib/spreader/action): its gun (EXE6's attachment rows 0x15 and 0x2F, by `dword_80ECC54`),
 -- the bullet's height (16.16, by `dword_80ECC5C`), and the bullet; its own bullet kind and shot sound (none: the
 -- game's; EXE5's Spreader's); the count the bullet leaves after (none: 1; EXE5's by its variant, 0x080EC57C: its
 -- HeatS's and BubSht's 10).
@@ -329,7 +329,7 @@ export type SpreaderSpec = {
     fire_after: number?,
 }
 
--- A game's spreaders (@exelib/spreadr/action): the shot's sound, how the navi holds the gun and where (EXE6's and
+-- A game's spreaders (@exelib/spreader/action): the shot's sound, how the navi holds the gun and where (EXE6's and
 -- EXE5's @exelib/attachment kind in the overlay, its animation by the holder's AI index from the game's table,
 -- `attachment.holder`; EXE4's own in the related slot, its animation twice the navi's number), its bullets' kind,
 -- and the navi's animation as it fires (EXE6's and EXE5's 0xB; EXE4's 14).
@@ -347,7 +347,7 @@ export type Trap = {
     set: (controller: Object, user: Object, chip: Chip?, bonus: number) -> Object?,
 }
 
--- A hockey puck's variant (@exelib/airhocky/puck: a row of EXE6's `byte_80C9818`, EXE5's 0x080CA3A4): the steps it
+-- A hockey puck's variant (@exelib/air_hockey/puck: a row of EXE6's `byte_80C9818`, EXE5's 0x080CA3A4): the steps it
 -- lasts (0: no limit), how it bounces (1: off its own side too, once across), the ticks per step, and the tint of
 -- its trail if it leaves one (PitHocky's).
 export type PuckVariant = { steps: number, own_side: number, ticks: number, trail: number? }
@@ -380,7 +380,7 @@ export type PuckLook = {
     burst: Effect,
 }
 
--- A game's magnet field (@exelib/magbolt/magnet): its key, what it is and hits, its spark by its element, the paralysis
+-- A game's magnet field (@exelib/magnet_bolt/magnet): its key, what it is and hits, its spark by its element, the paralysis
 -- it carries when its parameter says, and whether it only watches its owner's first related object (EXE4's) rather
 -- than being stored there (EXE5's).
 export type MagnetLook = {
@@ -403,14 +403,14 @@ export type MagnetSpawn = (
     damage: number
 ) -> Object?
 
--- A hockey chip's flick (@exelib/airhocky/flick): the action's key, its puck's kind and variant, whether it goes down
+-- A hockey chip's flick (@exelib/air_hockey/flick): the action's key, its puck's kind and variant, whether it goes down
 -- the field, and the navi's animation as it flicks (none: EXE6's and EXE5's 0x0C).
 export type FlickSpec = { id: string?, kind: Kind, puck: PuckVariant, down: boolean, anim: number? }
 
--- A sun beam's look (@exelib/gundels/beam): its sprite and palette.
+-- A sun beam's look (@exelib/gun_del_sol/beam): its sprite and palette.
 export type SunBeamLook = { sprite: SpriteAsset, palette: number }
 
--- A game's BugBomb (@exelib/bugbomb/bomb): its sprite and animation, what it is and is hit by while it sits (and
+-- A game's BugBomb (@exelib/bug_bomb/bomb): its sprite and animation, what it is and is hit by while it sits (and
 -- its hits' status), what it bursts as and reaches; the explosions (a crushed one's and the burst's on each panel
 -- of the 3x3), the sounds of its landing, its crushing and its burst; the bug its burst gives (setting the
 -- collision's bugs from its target's stats); the bubble it leaves in a hole (a rising bubble's kind) and its
@@ -470,7 +470,7 @@ export type SnakeBatch = {
     controller: Kind,
 }
 
--- A game's tank shell (@exelib/tankcan/shell): what it is and hits, its sounds (the shot, a hit or blast), the
+-- A game's tank shell (@exelib/tank_cannon/shell): what it is and hits, its sounds (the shot, a hit or blast), the
 -- edge blast's look and collision type, the explosions' and a hit's burst's effects.
 export type TankShellLook = {
     is: CollisionType,
@@ -483,11 +483,11 @@ export type TankShellLook = {
     burst: Effect,
 }
 
--- A chip's tank cannon (@exelib/tankcan/action): the action's key, the cannon it holds and its game's attachment
+-- A chip's tank cannon (@exelib/tank_cannon/action): the action's key, the cannon it holds and its game's attachment
 -- kind, the shell kind and how its shell flies (`ShellSpec`: EXE6's types).
 export type TankCanSpec = { id: string?, cannon: AttachmentLook, attachment: Kind, kind: Kind, shell: ShellSpec }
 
--- A yoyo throw (@exelib/yoyo/throw): the action's key, the yoyo arm and its game's attachment kind, and what it
+-- A yoyo throw (@exelib/yo_yo/throw): the action's key, the yoyo arm and its game's attachment kind, and what it
 -- throws (from (x, y), `z` up, with the damage word).
 export type YoyoThrowSpec = {
     id: string?,
@@ -496,7 +496,7 @@ export type YoyoThrowSpec = {
     throw: (me: Object, x: number, y: number, z: number, damage: number) -> Object?,
 }
 
--- A game's moon blade (@exelib/moonbld/blade): its sprite, and what it is and hits; `ds`, the DS's (EXE5 DS's, as its
+-- A game's moon blade (@exelib/moon_blade/blade): its sprite, and what it is and hits; `ds`, the DS's (EXE5 DS's, as its
 -- Double Attack E-SAPPOU spawns it): it sweeps on its first tick and its hits resolve while dimmed.
 export type MoonBladeLook = { sprite: SpriteAsset, is: CollisionType, hits: CollisionType, ds: boolean? }
 
@@ -514,7 +514,7 @@ export type SeedLook = {
     puff: Effect,
 }
 
--- A game's H-Burst shot (@exelib/h_burst/burst): its probe's self type, what its bursts are and reach, their status
+-- A game's H-Burst shot (@exelib/hyper_burst/burst): its probe's self type, what its bursts are and reach, their status
 -- (none: EXE4's carry none) and the explosion on each of their panels.
 export type HyperBurstShotLook = {
     probe: CollisionType,
@@ -524,7 +524,7 @@ export type HyperBurstShotLook = {
     explosion: Effect,
 }
 
--- A game's H-Burst (@exelib/h_burst/action): the spreader the navi holds, how it holds it and where (EXE6's and
+-- A game's H-Burst (@exelib/hyper_burst/action): the spreader the navi holds, how it holds it and where (EXE6's and
 -- EXE5's @exelib/attachment kind in the overlay; EXE4's own in the related slot, its animation twice the navi's
 -- number), the shot's sound, the shot's kind, and the navi's animation as it aims (EXE6's and EXE5's 0xB; EXE4's 14).
 export type HyperBurstLook = {
@@ -539,11 +539,11 @@ export type HyperBurstLook = {
 -- An H-Burst (EXE6's action 0x34, EXE5's 0x35, EXE4's 0x71): the bursts its shot makes where it hits.
 export type HyperBurstSpec = { id: string?, bursts: number }
 
--- A game's BodyGrd striker (@exelib/bodygrd/striker): its kind's key, its identity, the shurikens' kind and the
+-- A game's BodyGrd striker (@exelib/body_guard/striker): its kind's key, its identity, the shurikens' kind and the
 -- throw's sound.
 export type BodyGuardStrikerLook = { id: string, identity: Identity, shuriken: Kind, throw_sound: Sound }
 
--- BassAnly's dark ball (@exelib/bassanly/shot): its slant (-1 up, 1
+-- BassAnly's dark ball (@exelib/bass_anomaly/shot): its slant (-1 up, 1
 -- down), and how it homes.
 export type DarkBallHoming = "none" | "diagonal" | "seeking"
 
@@ -644,7 +644,7 @@ export type FolderRules = {
     tag_memory: number?,
 }
 
--- What AirSpin sends from the panel ahead (@exelib/airspin/action): the
+-- What AirSpin sends from the panel ahead (@exelib/air_spin/action): the
 -- whirlwind top that rolls and spins there (its palette, its spins), EXE6's
 -- seeking whirlwind no chip sends, or EXE5's AqWhirl whirlpool.
 export type AirSpinSender = {
@@ -653,8 +653,8 @@ export type AirSpinSender = {
     spins: number?,
 }
 
--- AirSpin (@exelib/airspin/action: EXE6's action 0x38, EXE5's 0x47).
--- A game's seeking whirlwind (@exelib/airspin/whirl): its kind's id, its sheet, the sound it comes with, what it is
+-- AirSpin (@exelib/air_spin/action: EXE6's action 0x38, EXE5's 0x47).
+-- A game's seeking whirlwind (@exelib/air_spin/whirl): its kind's id, its sheet, the sound it comes with, what it is
 -- and reaches, and the statuses that hide an enemy navi from it (EXE6's invisible and submerged; EXE5's bubbled too).
 export type SeekingWhirlLook = {
     id: string,
@@ -670,7 +670,7 @@ export type AirSpinSpec = {
     whirlwind: AirSpinSender,
 }
 
--- A game's whirlwind top (@exelib/airspin/top): its kind's id, sprite,
+-- A game's whirlwind top (@exelib/air_spin/top): its kind's id, sprite,
 -- identity and HP; its collision (its body, what hits it); its gust (the
 -- effect, its palette offset, whether it faces its side's way, the hit's
 -- type and targets); the effects and sounds; and the games' differences:
@@ -698,7 +698,7 @@ export type AirSpinTopLook = {
     spins_on_timer2: boolean,
 }
 
--- A whirlwind top made for a game (@exelib/airspin/top).
+-- A whirlwind top made for a game (@exelib/air_spin/top).
 export type AirSpinTop = {
     kind: Kind,
     spawn: (owner: Object, x: number, y: number, element: Element, palette: number, spins: number, damage: number) -> Object?,
@@ -745,7 +745,7 @@ export type StepSword = {
     step_back: (me: Object, s: any) -> (),
 }
 
--- A game's NumbrBl ball (@exelib/numbrbl/ball): its kind's id, sprite, the
+-- A game's NumbrBl ball (@exelib/number_ball/ball): its kind's id, sprite, the
 -- ticks it sits, its sounds (set down, hitting), its explosion, its hit's
 -- types, and the parts EXE5's hides as it waits and rolls.
 export type NumberBallLook = {
@@ -760,20 +760,20 @@ export type NumberBallLook = {
     hidden_parts: HiddenParts?,
 }
 
--- A NumbrBl ball made for a game (@exelib/numbrbl/ball).
+-- A NumbrBl ball made for a game (@exelib/number_ball/ball).
 export type NumberBall = {
     kind: Kind,
     spawn: (thrower: Object, x: number, y: number, z: number, wait: number) -> Object?,
 }
 
--- A game's LifeSync marker (@exelib/lifesync/marker): its kind's id, its sheet and palette, and EXE4's height over
+-- A game's LifeSync marker (@exelib/life_synchro/marker): its kind's id, its sheet and palette, and EXE4's height over
 -- the panel it is given (its init places it there).
 export type LifeSyncMarkerLook = { id: string, sprite: SpriteAsset, palette: number, height: number? }
 
 -- A bug code a hit brings, with its argument.
 export type BugCode = { bug: number, arg: number }
 
--- A game's BugCurse (@exelib/bugcurse): its controller's and curse's kind ids, the curse's sheet and sound, what keeps
+-- A game's BugCurse (@exelib/bug_curse): its controller's and curse's kind ids, the curse's sheet and sound, what keeps
 -- it off the enemy navi, its bugs (each a bug code and its argument, one a tick), and EXE5's operation battle (the
 -- mode's test and its bugs).
 export type BugCurseLook = {
@@ -812,7 +812,7 @@ export type BlinderLook = {
     status: Status,
 }
 
--- A game's BoyBomb bomb (@exelib/boybomb/bomb): its kind's id, sprite and NameID (none: none); its body's collision
+-- A game's BoyBomb bomb (@exelib/boy_bomb/bomb): its kind's id, sprite and NameID (none: none); its body's collision
 -- types and its blast's (and the blast's effect, laid over the 3x3, and sound); the effect and sound as it comes, and
 -- its breaking's; the effect when a chip removed it (none: it reads no removal and always breaks); what may not be on
 -- its panel for it to stand there, by its side; how it takes hits; the game's obstacle rows (1, 3 to 7, by the
@@ -842,13 +842,13 @@ export type BoyBombLook = {
     crush: ObstacleCrush?,
 }
 
--- BoyBomb's bomb made for a game (@exelib/boybomb/bomb): its kind, and its spawn for a controller on (x, y).
+-- BoyBomb's bomb made for a game (@exelib/boy_bomb/bomb): its kind, and its spawn for a controller on (x, y).
 export type BoyBomb = {
     kind: Kind,
     spawn: (controller: Object, x: number, y: number, element: Element, damage: number) -> Object?,
 }
 
--- A game's NumbrBl NumberMan (@exelib/numbrbl/numberman): his kind's id, sprite and palette, his appearing sound, his
+-- A game's NumbrBl NumberMan (@exelib/number_ball/numberman): his kind's id, sprite and palette, his appearing sound, his
 -- throwing animation, his balls, and whether his init loads his standing animation (EXE4's) or leaves his animation
 -- byte 0xFF (EXE5's).
 export type NumbrBlNumberManLook = {
@@ -861,7 +861,7 @@ export type NumbrBlNumberManLook = {
     loads_standing: boolean?,
 }
 
--- NumbrBl's NumberMan made for a game (@exelib/numbrbl/numberman): his kind, and his spawn for a controller.
+-- NumbrBl's NumberMan made for a game (@exelib/number_ball/numberman): his kind, and his spawn for a controller.
 export type NumbrBlNumberMan = {
     kind: Kind,
     spawn: (controller: Object, x: number, y: number, damage: number, balls: number) -> Object?,
@@ -910,7 +910,7 @@ export type PatchCardsGame = {
     hit_status: { [string]: number },
 }
 
--- CopyDmg's action for a game (@exelib/copydmg/action): its id, the shot's
+-- CopyDmg's action for a game (@exelib/copy_damage/action): its id, the shot's
 -- sound, how the navi raises its buster, and what it fires (the game's
 -- mark).
 export type CopyDamageSpec = {
@@ -920,7 +920,7 @@ export type CopyDamageSpec = {
     shot: (owner: Object, x: number, y: number, element: Element, damage: number) -> Object?,
 }
 
--- A game's CopyDmg mark (@exelib/copydmg/mark): its kind's id, sprite and
+-- A game's CopyDmg mark (@exelib/copy_damage/mark): its kind's id, sprite and
 -- animation, its hit's sound and types; how long it marks a navi and how it
 -- sits over it ("attach_point": at the navi's attach point 0x1B, shown as the
 -- navi is, EXE6's and EXE5's; "position": at the navi's position, shown from
@@ -954,7 +954,7 @@ export type KeySet = {
     l: boolean?,
 }
 
--- A VarSwrd-like chip's action (@exelib/varswrd/action): its sequences for a
+-- A VarSwrd-like chip's action (@exelib/variable_sword/action): its sequences for a
 -- navi not turned and turned (none: a turned navi's read past the tables),
 -- each a list of steps, the buttons held (A among them); what they give, in
 -- order, and what the countdown or A let go gives.
@@ -975,7 +975,7 @@ export type VarSwordGame = {
     auto_pick: ((me: Object) -> number?)?,
 }
 
--- A game's BlkBomb (@exelib/blkbomb/bomb): its destroyed action (2), its
+-- A game's BlkBomb (@exelib/black_bomb/bomb): its destroyed action (2), its
 -- identity (a field object, with the look something that takes its place
 -- shows: DustMan's junk; EXE4's none), whether it has field-object tracking
 -- to release (EXE6's, EXE5's), whether a fire hit empties its HP as it sets
@@ -1007,7 +1007,7 @@ export type BlackBombLook = {
     trajectory: Trajectory,
 }
 
--- A CopyDmg mark made for a game (@exelib/copydmg/mark).
+-- A CopyDmg mark made for a game (@exelib/copy_damage/mark).
 export type CopyDamageMark = {
     kind: Kind,
     spawn: (owner: Object, x: number, y: number, element: Element, damage: number) -> Object?,
@@ -1191,7 +1191,7 @@ export type ProtoManLook = {
     spawner_address: number,
 }
 
--- An AirShot (lib/airshot.luau, the original's action 0x21): the shooter
+-- An AirShot (lib/air_shot.luau, the original's action 0x21): the shooter
 -- the navi holds and the projectile it fires.
 export type AirShotSpec = {
     -- The action's key when no chip definition holds it.
@@ -1203,11 +1203,11 @@ export type AirShotSpec = {
     recovery: number,
 }
 
--- A game's AirShot (@exelib/airshot): its shooter's look, the navi's animation as it fires (EXE6's and EXE5's 9,
+-- A game's AirShot (@exelib/air_shot): its shooter's look, the navi's animation as it fires (EXE6's and EXE5's 9,
 -- EXE4's 12) and the slot the shooter takes (EXE6's and EXE5's overlay, EXE4's related).
 export type AirShotLook = ShooterLook & { anim: number, slot: Slot }
 
--- A wide wave (chips/widesht/wave.luau, the original's attack #0x3B by
+-- A wide wave (chips/wide_shot/wave.luau, the original's attack #0x3B by
 -- kind): its speed (16.16 pixels a tick); whether it goes through what it
 -- hits (with the hit modifier it's fired with), holds its spawner's attack
 -- and waits before sliding, or trails afterimages; what it is (a collision
@@ -1231,7 +1231,7 @@ export type WaveVariant = {
 -- goes through what it hits.
 export type SonicBoom = { hit_mod: HitModifier, pierces: boolean }
 
--- TankCan's shell (chips/tankcan/shell.luau): its hit's modifier, whether
+-- TankCan's shell (chips/tank_cannon/shell.luau): its hit's modifier, whether
 -- its blast at the field's edge cracks the panels, how far the blast's
 -- damage word shifts right.
 export type ShellSpec = { hit_mod: HitModifier, cracks: boolean, shift: number }
@@ -1344,7 +1344,7 @@ export type SlashSpec = {
 }
 
 -- What SlashCross's charged slash is, of one sword
--- (navis/megaman/forms/slashcross/slashes): the sword wave it sends,
+-- (navis/megaman/forms/slash_cross/slashes): the sword wave it sends,
 -- and a second one unseen under it (CrosSwrd's); the blade the navi
 -- raises (none: it swings its arm alone, without one); the swing's sound;
 -- the slash that follows it (DblDream's second); and the lock-on mode the
@@ -1358,12 +1358,12 @@ export type ChargedSlash = {
     lockon: Lockon,
 }
 
--- A rock's variant (chips/rockcube/rock, a row of the original's
+-- A rock's variant (chips/rock_cube/rock, a row of the original's
 -- `byte_80CF934`): its standing animation, HP, element, the palette of the
 -- debris it breaks into, the sound it breaks with, and its identity (what
 -- it is taken for: a rock, an ice block).
 export type RockVariant = {
-    -- Its key (`rockcube/rock/cube`): stages name their rocks' variants.
+    -- Its key (`rock_cube/rock/cube`): stages name their rocks' variants.
     id: string?,
     anim: number,
     hp: number,
@@ -1374,13 +1374,13 @@ export type RockVariant = {
     identity: Identity?,
 }
 
--- How a rock comes onto the field (chips/rockcube/rock, the original's
+-- How a rock comes onto the field (chips/rock_cube/rock, the original's
 -- third parameter): rising out of its panel (its sprite's first animation), there
 -- at once, falling from above, or placed when the round starts (standing
 -- from the start, and running while the battle is paused until it stands).
 export type RockEntrance = "rise" | "instant" | "fall" | "placed"
 
--- What a rock is spawned with (chips/rockcube/rock): its variant, the
+-- What a rock is spawned with (chips/rock_cube/rock): its variant, the
 -- class of field-object slot it takes ("two_a_side" by default), and its
 -- entrance ("rise" by default).
 export type RockSpec = {
@@ -1391,7 +1391,7 @@ export type RockSpec = {
 
 -- ---- The dimming chips (chips/wind, chips/guardian, ...) -------------------
 
--- CircGun's gun (chips/circgun/gun; the original's chip parameters): the
+-- CircGun's gun (chips/circle_gun/gun; the original's chip parameters): the
 -- ticks between its steps less one, its shots, and its look: the palette
 -- (the look's number), what its shots hit as (`dword_80D690C` by the look:
 -- look 0 a thrown attack, look 1 another attacker's) and the bug they carry
@@ -1488,7 +1488,7 @@ export type Instrument = {
     effect_period: number?,
 }
 
--- A sword wave (navis/megaman/forms/slashcross/sword_wave, a row of the
+-- A sword wave (navis/megaman/forms/slash_cross/sword_wave, a row of the
 -- original's `byte_80D7F4C`): what it is and hits, its hit modifier and
 -- region, its look, the panel centers it passes before it ends and its
 -- speed (16.16 a tick, forward), the status and bug its hits carry
@@ -1514,7 +1514,7 @@ export type SwordWaveVariant = {
     steps: boolean?,
 }
 
--- A countdown bomb (chips/timebom/countdown, a row of the original's
+-- A countdown bomb (chips/time_bomb_plus/countdown, a row of the original's
 -- `byte_80CD8AC`): the animations it rises and stands with, its HP, its
 -- NameID (the field objects' look, a number until identities come), the
 -- class of field-object slot it takes, what it is and what it reacts to. `strong_shake`: its blast
@@ -1536,7 +1536,7 @@ export type CountdownVariant = {
     linked: boolean?,
 }
 
--- ColorPt's and DblPoint's points (chips/colorpt): their palette (four a
+-- ColorPt's and DblPoint's points (chips/color_point): their palette (four a
 -- step) and the Atk+ bonus each brings (the chips' parameters).
 -- (Its palette: the chip's, four times the original's first parameter.)
 export type ColorPoint = { palette: number, bonus: number }
@@ -1600,7 +1600,7 @@ export type ThunderBallLook = {
     find_target: ((me: Object) -> (number, number))?,
 }
 
--- ElemTrap's counterattack by element (chips/elemtrap/strike): its sound,
+-- ElemTrap's counterattack by element (chips/element_trap/strike): its sound,
 -- its hits' spark, hit modifier and status, and the bursts' look.
 export type ElemTrapStrike = { sound: Sound?, spark: Spark, hit_mod: HitModifier, status: Status?, burst: Effect }
 
@@ -1620,7 +1620,7 @@ export type ElemTrapStrikeLook = {
     bursts_over: ((me: Object) -> Region)?,
 }
 
--- A game's trap (chips/elemtrap/trap, `trap.make_kind`): what springs it
+-- A game's trap (chips/element_trap/trap, `trap.make_kind`): what springs it
 -- (fire to wood's first hit, or one element's: the one it is set with),
 -- what it is and reaches, where its sparkles show (16.16, from the
 -- panel's center: down the field, up), and its counterattack's kind.
@@ -1635,20 +1635,20 @@ export type ElemTrapLook = {
     strike_kind: Kind,
 }
 
--- How FireHit's fist strikes (chips/firehit/fist): the spark its hit shows
+-- How FireHit's fist strikes (chips/fire_hit/fist): the spark its hit shows
 -- and its collision types.
 export type FireHitFistLook = { sprite: SpriteAsset, sound: Sound, spark: Spark, target: CollisionType, self_type: CollisionType }
 
--- How a yoyo flies (EXE6's chips/yoyo/yoyo): the panels it rolls out and
+-- How a yoyo flies (EXE6's chips/yo_yo/yo_yo): the panels it rolls out and
 -- its spinning rounds.
 export type YoyoSpec = { panels: number, rounds: number }
 
--- A Reflector's shield's look (chips/rflectr/shield, a row of the
+-- A Reflector's shield's look (chips/reflector/shield, a row of the
 -- original's `byte_80C9664`): the sprite, its animation while up, the
 -- animation and ticks of its fade, and its palette.
 export type ReflectorShieldLook = { sprite: SpriteAsset, anim: number, fade_anim: number, fade_ticks: number, palette: number }
 
--- SpoutMan's geyser (chips/spoutman/geyser): whether it acts while the
+-- SpoutMan's geyser (chips/aquaman/geyser): whether it acts while the
 -- battle is dimmed (the navi chip's), how long it erupts, and the column
 -- its spawner aims it at.
 export type Geyser = {
@@ -2027,7 +2027,7 @@ export type NaviChipController = {
     hook: (user: Object, spec: DimmingChipSpec) -> Object?,
 }
 
--- An element flame's state (@exelib/elemrage/flame): its count left (Param1, its low seven bits), the spread to the
+-- An element flame's state (@exelib/element_rage/flame): its count left (Param1, its low seven bits), the spread to the
 -- rows beside (Param1's bit 7), its time (Param2), its X offset (Param3), Param4's flags: it paralyzes (bit 2: hit
 -- modifier 1, its hit back 12 ticks after one), its self type is the look's `attack_480` (bit 3: row 0x25, EXE4's
 -- ElemDark's), it runs while dimmed (bit 0: EXE4's FireMan's), and the panel type it leaves (the panel type the high
@@ -2078,7 +2078,7 @@ export type SoulImage = {
     take_off: ((image: Object) -> ())?,
 }
 
--- A game's cannonball (@exelib/cannball/ball): its kind's key, its sprite, the puff it ends in off solid ground and
+-- A game's cannonball (@exelib/cannon_ball/ball): its kind's key, its sprite, the puff it ends in off solid ground and
 -- the impact where it lands, the crack's sound, and its collision types (what it is and what it hits).
 export type CannonballLook = {
     id: string,
@@ -2138,7 +2138,7 @@ export type GeyserLook = {
 -- A game's Geyser kinds (the bomb and its water), and a thrower of the bomb at the panel three ahead of the user.
 export type GeyserBomb = { kind: Kind, water: Kind, thrower: () -> Thrower }
 
--- A game's NumberMan's face (@exelib/numbrman/face): its kind's key, its sprite, and EXE4's start (0x080CCD0A: with
+-- A game's NumberMan's face (@exelib/numberman/face): its kind's key, its sprite, and EXE4's start (0x080CCD0A: with
 -- the fight on it follows from its first update, its follow its action 8; none: EXE5's, which waits for every navi to
 -- be in first).
 export type NumberManFaceSpec = { id: string, sprite: SpriteAsset, follows_in_fight: boolean? }
@@ -2146,7 +2146,7 @@ export type NumberManFaceSpec = { id: string, sprite: SpriteAsset, follows_in_fi
 -- A game's NumberMan's face kind, and its spawn on its owner.
 export type NumberManFace = { kind: Kind, spawn: (owner: Object) -> Object? }
 
--- A die's throw (@exelib/numbrman/dice): its face (1 to 6, or EXE5's 9), its target panel, whether it is NumberMan's
+-- A die's throw (@exelib/numberman/dice): its face (1 to 6, or EXE5's 9), its target panel, whether it is NumberMan's
 -- (an attack at navis running while dimmed: its Param1), its HP, its hits' status and hit modifier, its damage word,
 -- and the object waiting on it (its state's `busy`, set until it goes; with `slot`, its `dice[slot + 1]`).
 export type DieThrow = {
@@ -2166,7 +2166,7 @@ export type DieThrow = {
     quiet: boolean?,
 }
 
--- A game's die (@exelib/numbrman/dice): its kind's key and sprite; the explosion it bursts and blows up in, the puff
+-- A game's die (@exelib/numberman/dice): its kind's key and sprite; the explosion it bursts and blows up in, the puff
 -- it goes in off solid ground and the one as the battle ends; EXE5's face 9's explosion (its palette 1, effect row
 -- 0x24; none: EXE4's, whose faces are 1 to 6); its sounds as it blows up, bounces and bursts; its collision types
 -- (NumberMan's: what it is and what it hits; the others': its body and what hits it); EXE5's markers over its target
@@ -2197,7 +2197,7 @@ export type DiceSpec = {
 -- A game's die kind, and its spawn by `owner` at `pos`.
 export type Dice = { kind: Kind, spawn: (owner: Object, pos: Vec3, throw: DieThrow) -> Object? }
 
--- A game's NumberMan (@exelib/numbrman/navi): his kind's key, his sprite, his appearance's and throw's sounds, his face
+-- A game's NumberMan (@exelib/numberman/navi): his kind's key, his sprite, his appearance's and throw's sounds, his face
 -- and his die, and what his throw gives the die (EXE5's 0x080BB4C2 word 0x30014: 20 HP, no status, hit modifier 3;
 -- EXE4's die states its own, 0x080CDA44: 40 HP, hit modifier 3).
 export type NumberManSpec = {
@@ -2260,11 +2260,11 @@ export type ShadeManSpec = {
 -- A game's ShadeMan kind, and what makes one just spawned his chip's: the controller he reports to, his palette.
 export type ShadeMan = { kind: Kind, summoned: (o: Object, controller: Object, palette: number) -> () }
 
--- What BugFix's glow (@exelib/bugfix/glow) does first, its spawner's (`glow.start`): its first action, which sets
+-- What BugFix's glow (@exelib/bug_fix/glow) does first, its spawner's (`glow.start`): its first action, which sets
 -- action 4 when it is done.
 export type BugFixGlowStart = { run: (me: Object) -> () }
 
--- A chip's flames of the hook (@exelib/flmhook/fire's `variant`; the original's Param2 picks EXE6's rows: FlmHook's
+-- A chip's flames of the hook (@exelib/flame_hook/fire's `variant`; the original's Param2 picks EXE6's rows: FlmHook's
 -- 0, BigHook's 1): the swing's high byte (Param2: the game reads Param1 and Param2 as one halfword, so EXE6's big
 -- ones turn hundreds of times further, wrapping); four bytes per facing (right, left), the start angle (high byte)
 -- by swing and then the lifetime by swing; how fast the angle turns; EXE6's afterimages (every few ticks, their
@@ -2279,7 +2279,7 @@ export type FlameHookVariant = {
     while_dimmed: boolean,
 }
 
--- What a chip's hook swings (@exelib/flmhook/hook's `flames`): its flames' columns (the first's, the second's: FlmHook's
+-- What a chip's hook swings (@exelib/flame_hook/hook's `flames`): its flames' columns (the first's, the second's: FlmHook's
 -- ahead of its user, BigHook's fixed), their variant and hit spark.
 export type FlameHookFlames = {
     columns: (me: Object) -> (number, number),
@@ -2297,7 +2297,7 @@ export type SunMeteor = {
     panel: "none" | "crack" | "break",
 }
 
--- Where a thrower's fists go (@exelib/metrknuk/targets: MetrKnuk's, EXE4's Duo's): the panels an enemy stands on (of
+-- Where a thrower's fists go (@exelib/meteor_knuckle/targets: MetrKnuk's, EXE4's Duo's): the panels an enemy stands on (of
 -- the thrower's side), and whether, with no enemy standing, the enemy's area stands in (EXE6's).
 export type FistTargetTest = PanelCondition
 export type FistTargets = { body: FistTargetTest, area_fallback: boolean }

@@ -22,7 +22,7 @@ export type State = {
     hit: LanceHit?,
 }
 
-local LANCE_HIT = schema.record_type("lance-hit")
+local LANCE_HIT = schema.record_type("lance_hit")
 
 -- A chip's lance's hit.
 function lance.hit(h: LanceHit): LanceHit

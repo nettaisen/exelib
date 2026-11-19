@@ -70,7 +70,7 @@ local OTHER_SIDE: PanelCondition = { enemy_area = true }
 -- counter (0x81), hitting by what it is alone (the look's drain, target row 0), no spark, hit modifier 0.
 local DRAIN_ELEMENT, DRAIN_DAMAGE, DRAIN_COUNTER = Element.drain, 1, 1
 
-local ANUBIS_VARIANT = schema.record_type("anubis-variant")
+local ANUBIS_VARIANT = schema.record_type("anubis_variant")
 statue.ANUBIS_VARIANT = ANUBIS_VARIANT
 
 -- An Anubis statue's variant (`byte_80CF0C0`, by the chip's first parameter).

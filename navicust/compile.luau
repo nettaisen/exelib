@@ -398,7 +398,7 @@ local function plan(game: NaviCustGame, layout: { string }, parts: { PlacedProgr
     if #colors == board.COLOR_BAR + 1 then
         count("status")
     elseif #colors > board.COLOR_BAR + 1 then
-        count("status-strong", 2)
+        count("status_strong", 2)
     end
     -- On the frame (`sub_813C584`): each program covering a cell of it, once, in the list's order.
     local on_frame: { [number]: boolean } = {}

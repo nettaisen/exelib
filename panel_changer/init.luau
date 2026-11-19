@@ -9,7 +9,7 @@
 -- (`panel_changer.change { ... }`, a row of the original's `byte_80E272C`),
 -- defined by its users: the panel chips (@exelib/panel_chips: PnlRetrn,
 -- HolyPanl, Snctuary, ComingRd, GoingRd) and AntiRecv's counterattack
--- (@exelib/antirecv/controller).
+-- (@exelib/anti_recovery/controller).
 
 local panels = require("./panels")
 
@@ -26,7 +26,7 @@ export type State = {
     holder: Object?,
 }
 
-local PANEL_CHANGE = schema.record_type("panel-change")
+local PANEL_CHANGE = schema.record_type("panel_change")
 panel_changer.PANEL_CHANGE = PANEL_CHANGE
 
 -- A change: which panels (`off_80E291C`), the type they become, how they

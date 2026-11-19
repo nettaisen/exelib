@@ -11,7 +11,7 @@
 
 local image = {}
 
-local SOUL_IMAGE = schema.record_type("soul-image")
+local SOUL_IMAGE = schema.record_type("soul_image")
 image.SOUL_IMAGE = SOUL_IMAGE
 
 -- A soul's navi's image's look, for the soul's form's `image`.

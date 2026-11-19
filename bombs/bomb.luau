@@ -23,7 +23,7 @@ export type State = { variant: BombVariant }
 local FLIGHT_TICKS = 0x28
 local SPEED, RISE, GRAVITY = 0x2E666, 0x20666, -0x2800
 
-local BOMB_VARIANT = schema.record_type("bomb-variant")
+local BOMB_VARIANT = schema.record_type("bomb_variant")
 
 -- A bomb variant.
 function bomb.variant(v: BombVariant): BombVariant
