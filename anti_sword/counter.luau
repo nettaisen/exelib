@@ -44,6 +44,9 @@ export type Spec = {
     -- form wears at each swing (`sub_8011450`); EXE5's (action 0x2D,
     -- 0x080EDAF4, 0x080EDB0A, 0x080EDBA8) does neither (`plain = true`).
     plain: boolean?,
+    -- Runs as the last swing is over, before the navi is vulnerable again
+    -- (EXE6's: home from a Beast Out rush the trap cut short).
+    before_finish: ((me: Object) -> ())?,
 }
 
 local SWINGS = 3
@@ -121,6 +124,9 @@ end
 -- idle without the blade.
 local function finish(me: Object, s: State, spec: Spec)
     if me.step_init == 0 then
+        if spec.before_finish then
+            spec.before_finish(me)
+        end
         me.requests.anti_sword_triggered = false
         -- sub_800EB08
         if not spec.plain then

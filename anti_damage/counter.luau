@@ -39,6 +39,9 @@ export type Spec = {
     throw_sound: Sound,
     puff: Effect,
     keeps_move: boolean?,
+    -- Runs as the navi is about to show again, still hidden (EXE6's: home
+    -- from a Beast Out rush the trap cut short).
+    before_back: ((me: Object) -> ())?,
 }
 
 local VANISH_ANIM = 4
@@ -165,6 +168,9 @@ end
 -- `sub_80EE9F2`: back, its trap request done; 6 ticks, then idle.
 local function back(me: Object, s: State, spec: Spec)
     if me.step_init == 0 then
+        if spec.before_back then
+            spec.before_back(me)
+        end
         me:set_animation(0)
         me.collision:set_region(regions.single)
         me:unreserve_panel(me.future_panel_x, me.future_panel_y)
