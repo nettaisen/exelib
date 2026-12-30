@@ -2045,6 +2045,8 @@ export type ElemFlameState = {
     palette: number,
     hit: boolean,
     sent: boolean,
+    -- Its user was stopped (EXE4's FireMan): it ends at its next tick.
+    put_out: boolean?,
 }
 
 -- A game's element flame: its key, sprite, the panel types its flames may leave (EXE4's ElemDark's poison; none, they

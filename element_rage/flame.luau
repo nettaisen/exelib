@@ -86,7 +86,7 @@ function flame.make_kind(look: Look): ElemFlame
         local t = me.timer - 1
         me.timer = int.u16(t)
         local owner = me.related1
-        local ended = t == 0 or (owner ~= nil and not owner.active)
+        local ended = t == 0 or s.put_out or (owner ~= nil and not owner.active)
         if not ended then
             if c.hit then
                 s.hit = true
@@ -173,6 +173,7 @@ function flame.make_kind(look: Look): ElemFlame
             palette = schema.u8,
             hit = schema.bool,
             sent = schema.bool,
+            put_out = schema.bool,
         },
         -- EXE5's 0x080D99D8, EXE4's 0x080CE2D8: by its lifecycle, then a sprite step (while dimmed too and whatever
         -- its collision holds, with any of Param4's flags or a panel type to leave: the game tests the whole byte).
