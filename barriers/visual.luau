@@ -37,6 +37,8 @@ export type Spec = {
     -- Where it sits on its navi, its offset in pixels: none, the look's attach point (EXE6's, EXE5's); EXE4's by its
     -- navi's number (0x080E2572, 0x080E2558 for an aura).
     offset: ((owner: Object, b: Barrier) -> (number, number))?,
+    -- The parts it hides: none, the look's; EXE4's by whether its navi is MegaMan (0x080E247A).
+    hidden_parts: ((owner: Object, b: Barrier) -> HiddenParts)?,
     -- Once the fight is on it no longer runs while paused (EXE4's 0x080E24B6).
     stops_running_paused_in_fight: boolean?,
     -- Its sprite steps while the fight is on and paused too (EXE4's 0x080144BC); none: it doesn't (`sub_80E0AD4`).
@@ -248,7 +250,7 @@ function visual.make(spec: Spec): Visual
             end
             looks.by_console(sprite, "hidden_parts", hidden_on(0), hidden_on(1))
         else
-            sprite.hidden_parts = look.hidden_parts
+            sprite.hidden_parts = if spec.hidden_parts then spec.hidden_parts(owner_of(me), b) else look.hidden_parts
         end
         -- (sub_8002EAC: its parts keep their own facing; drawn only.)
         battle.play_sound(b.sound)
