@@ -2141,7 +2141,13 @@ export type GeyserBomb = { kind: Kind, water: Kind, thrower: () -> Thrower }
 -- A game's NumberMan's face (@exelib/numberman/face): its kind's key, its sprite, and EXE4's start (0x080CCD0A: with
 -- the fight on it follows from its first update, its follow its action 8; none: EXE5's, which waits for every navi to
 -- be in first).
-export type NumberManFaceSpec = { id: string, sprite: SpriteAsset, follows_in_fight: boolean? }
+export type NumberManFaceSpec = {
+    id: string,
+    sprite: SpriteAsset,
+    follows_in_fight: boolean?,
+    -- Its animation while he stands, set each tick; 0 without it.
+    anim: ((owner: Object) -> number)?,
+}
 
 -- A game's NumberMan's face kind, and its spawn on its owner.
 export type NumberManFace = { kind: Kind, spawn: (owner: Object) -> Object? }
