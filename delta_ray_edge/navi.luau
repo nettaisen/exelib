@@ -8,8 +8,8 @@
 -- (a column of three in front of him, with a slash effect). Each time his
 -- user presses A while dimmed during a strike, he goes on to the next
 -- corner of the delta (up to three strikes), as long as the panel is free;
--- then he returns home, bursts, and leaves. Without an enemy navi ahead, he
--- only marks the air. EXE5's, in the own-gauges mode, aims at the
+-- then he returns home, bursts, and leaves. Without an enemy navi he can
+-- strike, he only leaves (the original marks a corner off the field). EXE5's, in the own-gauges mode, aims at the
 -- enemy navi his side tracks instead (behind it toward his side's end). See
 -- docs/engine/chip-table.md (navi chip subtype 28).
 --
@@ -316,13 +316,18 @@ function delta_ray_edge.make(spec: Spec): {
     end
 
     -- `sub_80C2CB4`: a mark (lasting his timer) on the target panel; then the
-    -- strike, or (no target) the end.
+    -- strike, or (no target) the end. A deliberate departure: without a target
+    -- the original marks FuturePanel all the same, which nothing has set, so
+    -- its mark is on panel (0, 0), off the field's corner. No mark is made here;
+    -- its sound and its ticks stay.
     local function mark(me: Object)
         if me.phase_init == 0 then
-            local cx, cy = field.center(me.future_panel_x, me.future_panel_y)
-            local fx = battle.effect(Vec3.new(cx, cy, 0), spec.mark)
-            if fx then
-                fx.timer = me.timer
+            if me.timer2 == 0 then
+                local cx, cy = field.center(me.future_panel_x, me.future_panel_y)
+                local fx = battle.effect(Vec3.new(cx, cy, 0), spec.mark)
+                if fx then
+                    fx.timer = me.timer
+                end
             end
             battle.play_sound(spec.sounds.mark)
             me.phase_init = 4
